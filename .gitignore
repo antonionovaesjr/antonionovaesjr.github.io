@@ -26,3 +26,14 @@ ports.pid
 node_modules
 .factorypath
 .settings
+
+# ---- PKI: material privado NUNCA entra no Git ----
+*.key
+*.p12
+*.pfx
+*.csr
+*.srl
+*.rev
+private/
+**/private/
+.minha-pki/

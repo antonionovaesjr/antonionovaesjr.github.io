@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Conteúdo — Antonio Novaes Jr</title>
+<link rel="canonical" href="https://antonionovaesjr.com.br/conteudo.html">
+<link rel="stylesheet" href="/assets/css/site.css">
+</head>
+<body data-page-title="cont.title">
+<a class="skip" href="#main" data-i18n="skip">Pular para o conteúdo</a>
+
+<header class="top"><div class="wrap">
+  <a class="brand" href="/"><span class="brand-dot" aria-hidden="true"></span>antonio<span>@</span>novaesjr</a>
+  <div class="nav-right">
+    <nav aria-label="Principal"><ul id="menu">
+      <li><a href="/" data-i18n="nav.about">Sobre</a></li>
+      <li><a href="/projetos.html" data-i18n="nav.projects">Projetos</a></li>
+      <li><a href="/conteudo.html" aria-current="page" data-i18n="nav.content">Conteúdo</a></li>
+      <li><a href="https://verify.antonionovaesjr.com.br/" data-i18n="nav.verify">Verificar</a></li>
+      <li><a href="/contato.html" data-i18n="nav.contact">Contato</a></li>
+    </ul></nav>
+    <div class="lang-switch" role="group" aria-label="Idioma / Language">
+      <button type="button" class="lang-btn" data-lang="pt" aria-pressed="true">PT</button>
+      <button type="button" class="lang-btn" data-lang="es" aria-pressed="false">ES</button>
+      <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+    <button class="menu-btn" aria-expanded="false" aria-controls="menu" data-i18n="nav.menu">Menu</button>
+  </div>
+</div></header>
+
+<main id="main" class="wrap">
+  <div class="page-head">
+    <p class="eyebrow" data-i18n="cont.eyebrow">ARTIGOS · GUIAS · VÍDEOS</p>
+    <h1 data-i18n="cont.h1">Conteúdo</h1>
+    <p class="lead" data-i18n="cont.lead">Duas trilhas complementares: engenharia de plataforma para pares de TI e segurança digital prática para o público geral.</p>
+  </div>
+
+  <section id="engenharia" aria-labelledby="h-eng">
+    <h2 id="h-eng" data-i18n="cont.eng.h2">Engenharia &amp; Cloud</h2>
+    <p class="muted" data-i18n="cont.eng.sub">SRE, Kubernetes, IaC, DevSecOps, Policy-as-Code e resiliência para profissionais de tecnologia.</p>
+    <div class="grid" data-feed="/data/artigos.json" data-key="engenharia">
+      <article class="card"><h3 data-i18n="cont.eng.empty.h3">Em breve</h3><p data-i18n="cont.eng.empty.p">Primeiros artigos técnicos e estudos de arquitetura em preparação.</p></article>
+    </div>
+  </section>
+
+  <section id="seguranca" aria-labelledby="h-seg">
+    <h2 id="h-seg" data-i18n="cont.sec.h2">Segurança Digital</h2>
+    <p class="muted" data-i18n="cont.sec.sub">Proteção prática no dia a dia: senhas, golpes, privacidade, assinaturas digitais e backups sem jargão.</p>
+    <div class="grid" data-feed="/data/artigos.json" data-key="seguranca">
+      <article class="card"><h3 data-i18n="cont.sec.empty.h3">Em breve</h3><p data-i18n="cont.sec.empty.p">Guias práticos, cursos e vídeos curtos em preparação.</p></article>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <span>© <span id="year">2026</span> Antonio Novaes Jr</span>
+  <span><a href="https://verify.antonionovaesjr.com.br/" data-i18n="footer.keys">Chaves públicas &amp; verificação</a></span>
+</div></footer>
+<script src="/assets/js/i18n.js" defer></script>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>

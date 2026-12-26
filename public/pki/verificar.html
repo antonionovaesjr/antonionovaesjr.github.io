@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Verificação de Assinaturas &amp; PKI — Antonio Novaes Jr</title>
+<meta name="description" content="Verifique localmente no navegador arquivos assinados por Antonio Novaes Jr. Chaves públicas X.509 (LibreOffice, Word, ONLYOFFICE, PDF) e OpenPGP/WKD.">
+<link rel="canonical" href="https://verify.antonionovaesjr.com.br/">
+<link rel="stylesheet" href="/assets/css/site.css">
+</head>
+<body data-page-title="pki.title">
+<a class="skip" href="#main" data-i18n="skip">Pular para o conteúdo</a>
+
+<header class="top"><div class="wrap">
+  <a class="brand" href="https://antonionovaesjr.com.br/"><span class="brand-dot" aria-hidden="true"></span>antonio<span>@</span>novaesjr</a>
+  <div class="nav-right">
+    <nav aria-label="Principal"><ul id="menu">
+      <li><a href="https://antonionovaesjr.com.br/" data-i18n="nav.about">Sobre</a></li>
+      <li><a href="https://antonionovaesjr.com.br/projetos.html" data-i18n="nav.projects">Projetos</a></li>
+      <li><a href="https://antonionovaesjr.com.br/conteudo.html" data-i18n="nav.content">Conteúdo</a></li>
+      <li><a href="https://verify.antonionovaesjr.com.br/" aria-current="page" data-i18n="nav.verify">Verificar</a></li>
+      <li><a href="https://antonionovaesjr.com.br/contato.html" data-i18n="nav.contact">Contato</a></li>
+    </ul></nav>
+    <div class="lang-switch" role="group" aria-label="Idioma / Language">
+      <button type="button" class="lang-btn" data-lang="pt" aria-pressed="true">PT</button>
+      <button type="button" class="lang-btn" data-lang="es" aria-pressed="false">ES</button>
+      <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+    <button class="menu-btn" aria-expanded="false" aria-controls="menu" data-i18n="nav.menu">Menu</button>
+  </div>
+</div></header>
+
+<main id="main" class="wrap">
+  <div class="page-head">
+    <p class="eyebrow" data-i18n="pki.eyebrow">HUB DE CONFIANÇA CRIPTOGRÁFICA</p>
+    <h1 data-i18n="pki.h1">Verificar Assinatura &amp; Chaves Públicas</h1>
+  </div>
+
+  <p class="note" data-i18n="pki.privacy">100% client-side: nenhum arquivo é enviado a servidores. A validação criptográfica roda localmente no seu navegador via Web Crypto API; a única requisição feita é o download da minha chave pública (/pki/pubkey.pem) deste mesmo domínio.</p>
+
+  <section aria-labelledby="h-val">
+    <h2 id="h-val" data-i18n="pki.val.h2">Validador em 1 passo (PDF assinado ou arquivo + .sig)</h2>
+    <p class="muted" data-i18n="pki.val.sub">Solte um PDF assinado (LibreOffice / PAdES) para validar automaticamente em 1 passo — ou solte qualquer arquivo junto com o seu .sig.</p>
+    <label class="drop" id="drop-zone">
+      <strong data-i18n="pki.drop.title1">Arraste o PDF assinado (ou arquivo + .sig) aqui</strong>
+      <div class="fname" id="drop-summary" data-i18n="pki.drop.hint1">clique ou solte para verificar automaticamente</div>
+      <input type="file" id="in-files" multiple>
+    </label>
+    <div class="actions">
+      <button class="btn" id="btn-reset" type="button" data-i18n="pki.btn.reset">Limpar</button>
+    </div>
+    <div id="status" class="status" role="status" aria-live="polite" hidden></div>
+    <dl class="kv" id="details" hidden>
+      <dt data-i18n="pki.kv.hash">SHA-256 (calculado localmente)</dt><dd id="out-hash">—</dd>
+      <dt data-i18n="pki.kv.size">Tamanho do arquivo</dt><dd id="out-size">—</dd>
+      <dt data-i18n="pki.kv.key">Chave pública utilizada</dt><dd id="out-key">—</dd>
+    </dl>
+  </section>
+
+  <section aria-labelledby="h-trust">
+    <h2 id="h-trust" data-i18n="pki.trust.h2">Painel de Confiança (X.509 + OpenPGP)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th data-i18n="pki.th.art">Artefato</th>
+            <th data-i18n="pki.th.use">Uso</th>
+            <th data-i18n="pki.th.fp">Fingerprint</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><a href="/pki/ca.crt" download><code>ca.crt</code></a></td>
+            <td data-i18n="pki.use.ca">CA Raiz (Antonio Novaes Root CA) — importe como raiz confiável</td>
+            <td><div class="fp-cell"><code data-fp="ca_sha256">—</code><button type="button" class="copy-btn" data-copy="ca_sha256" data-i18n="pki.copy" hidden>Copiar</button></div></td>
+          </tr>
+          <tr>
+            <td><a href="/pki/sign.crt" download><code>sign.crt</code></a></td>
+            <td data-i18n="pki.use.sign">Certificado de assinatura (LibreOffice, Word, ONLYOFFICE, PDF)</td>
+            <td><div class="fp-cell"><code data-fp="sign_sha256">—</code><button type="button" class="copy-btn" data-copy="sign_sha256" data-i18n="pki.copy" hidden>Copiar</button></div></td>
+          </tr>
+          <tr>
+            <td><a href="/pki/pubkey.pem" download><code>pubkey.pem</code></a></td>
+            <td data-i18n="pki.use.pub">Chave pública SPKI usada pelo validador acima</td>
+            <td><div class="fp-cell"><code data-fp="pubkey_sha256">—</code><button type="button" class="copy-btn" data-copy="pubkey_sha256" data-i18n="pki.copy" hidden>Copiar</button></div></td>
+          </tr>
+          <tr>
+            <td><a href="/pki/pgp.asc" download><code>pgp.asc</code></a></td>
+            <td data-i18n="pki.use.pgp">Chave pública OpenPGP (e-mail, Git e WKD)</td>
+            <td><div class="fp-cell"><code data-fp="pgp_fingerprint">—</code><button type="button" class="copy-btn" data-copy="pgp_fingerprint" data-i18n="pki.copy" hidden>Copiar</button></div></td>
+          </tr>
+          <tr>
+            <td><a href="/pki/crl.pem" download><code>crl.pem</code></a></td>
+            <td data-i18n="pki.use.crl">Lista de revogação de certificados (CRL)</td>
+            <td><div class="fp-cell"><code data-fp="crl_sha256">—</code><button type="button" class="copy-btn" data-copy="crl_sha256" data-i18n="pki.copy" hidden>Copiar</button></div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="muted" data-i18n="pki.trust.note">Fingerprints SHA-256 do DER (X.509/SPKI) e fingerprint OpenPGP v4. Confira localmente com openssl x509 -in ca.crt -noout -fingerprint -sha256.</p>
+  </section>
+
+  <section aria-labelledby="h-cross">
+    <h2 id="h-cross" data-i18n="pki.cross.h2">Verificação Cruzada de Identidade</h2>
+    <p class="muted" data-i18n="pki.cross.p">Para reduzir o risco de ponto único de falha, minha chave pública PGP é publicada em 4 domínios independentes. Confirme que o fingerprint coincide entre eles:</p>
+    <ol class="domain-list">
+      <li>
+        <span class="num">01</span>
+        <div><a href="https://antonionovaesjr.com.br/pki/pgp.asc">antonionovaesjr.com.br/pki/pgp.asc</a></div>
+        <div class="muted" data-i18n="pki.dom1">Domínio oficial + WKD (/.well-known/openpgpkey/)</div>
+      </li>
+      <li>
+        <span class="num">02</span>
+        <div><a href="https://keys.openpgp.org/search?q=contato%40antonionovaesjr.com.br" rel="noopener">keys.openpgp.org</a></div>
+        <div class="muted" data-i18n="pki.dom2">Diretório verificado de chaves OpenPGP</div>
+      </li>
+      <li>
+        <span class="num">03</span>
+        <div><a href="https://github.com/antonionovaesjr.gpg" rel="noopener">github.com/antonionovaesjr.gpg</a> · <a href="https://antonionovaesjr.github.io/" rel="noopener">github.io</a></div>
+        <div class="muted" data-i18n="pki.dom3">Chave GPG no GitHub e espelho do site</div>
+      </li>
+      <li>
+        <span class="num">04</span>
+        <div><a href="https://keyserver.ubuntu.com/pks/lookup?search=contato%40antonionovaesjr.com.br&amp;fingerprint=on&amp;op=index" rel="noopener">keyserver.ubuntu.com</a></div>
+        <div class="muted" data-i18n="pki.dom4">Keyserver público Ubuntu</div>
+      </li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="h-how">
+    <h2 id="h-how" data-i18n="pki.how.h2">Como validar documentos assinados</h2>
+    <div class="grid">
+      <article class="card">
+        <h3 data-i18n="pki.how.office.h3">Microsoft Word (Windows)</h3>
+        <p data-i18n="pki.how.office.p">Baixe ca.crt, clique duas vezes → Instalar Certificado → Máquina Local ou Usuário Atual → Colocar no repositório "Autoridades de Certificação Raiz Confiáveis". Ao abrir um .docx assinado no Word, a assinatura aparecerá como válida.</p>
+      </article>
+      <article class="card">
+        <h3 data-i18n="pki.how.lo.h3">LibreOffice &amp; ONLYOFFICE (Linux / Windows)</h3>
+        <p data-i18n="pki.how.lo.p">No Linux, importe ca.crt no NSS com certutil -d sql:$HOME/.pki/nssdb -A -t "CT,C,C" -n "Antonio Novaes Root CA" -i ca.crt. No Windows, instalar ca.crt no repositório Raiz Confiável já valida documentos no LibreOffice, ONLYOFFICE e Word.</p>
+      </article>
+      <article class="card">
+        <h3 data-i18n="pki.how.adobe.h3">Adobe Acrobat Reader (PDF)</h3>
+        <p data-i18n="pki.how.adobe.p">Preferências → Assinaturas → Identidades e certificados confiáveis → Mais… → Certificados confiáveis → Importar ca.crt → Editar confiança → marque "Usar este certificado como raiz confiável".</p>
+      </article>
+    </div>
+
+    <h3 data-i18n="pki.how.cli.h3">Linha de comando (OpenPGP / WKD / OpenSSL)</h3>
+<pre><code># Descobrir a chave OpenPGP automaticamente via WKD
+gpg --auto-key-locate clear,wkd --locate-external-keys contato@antonionovaesjr.com.br
+
+# Verificar um .sig sem navegador
+curl -sO https://antonionovaesjr.com.br/pki/pubkey.pem
+openssl dgst -sha256 -verify pubkey.pem -signature documento.pdf.sig documento.pdf
+
+# Validar a cadeia X.509
+curl -sO https://antonionovaesjr.com.br/pki/ca.crt
+curl -sO https://antonionovaesjr.com.br/pki/sign.crt
+openssl verify -CAfile ca.crt sign.crt</code></pre>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <span>© <span id="year">2026</span> Antonio Novaes Jr</span>
+  <span data-i18n="footer.client">Verificação 100% client-side</span>
+</div></footer>
+<script src="/assets/js/i18n.js" defer></script>
+<script src="/assets/js/site.js" defer></script>
+<script src="/pki/verificar.js" defer></script>
+</body>
+</html>

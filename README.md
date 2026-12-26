@@ -1,24 +1,22 @@
-# Introdução
+# antonionovaesjr.com.br
 
-Esta é uma aplicação criada com o CronApp IDE.
+Site pessoal/profissional estático (HTML/CSS/JS puro, sem build) servido via AWS S3 + CloudFront.
 
-## Pré-Requisitos
+```
+public/              # raiz publicada no S3
+  index.html  projetos.html  conteudo.html  contato.html  404.html
+  assets/            # CSS/JS
+  data/              # projetos.json, artigos.json (cards)
+  pki/               # verificar.html + artefatos PÚBLICOS da PKI
+  .well-known/       # WKD (gerado por scripts/pki/export-pgp-wkd.sh)
+scripts/pki/         # setup-pki, install-nss, sign-file, export-pgp-wkd
+scripts/deploy/      # s3-sync.sh
+scripts/dev/         # serve.sh
+docs/PKI.md          # guia completo da PKI / PGP / deploy
+```
 
-1. CronApp IDE
+- Rodar localmente: `scripts/dev/serve.sh` → http://localhost:8080
+- Deploy: `S3_BUCKET=… CF_DISTRIBUTION_ID=… scripts/deploy/s3-sync.sh`
+- Conteúdo: edite `public/data/*.json`.
 
-## Como rodar com o CronApp
-
-1. Crie um projeto do tipo Web na categoria Low-Code no CronApp IDE (www.cronapp.io)
-2. Digite o nome desejado para o projeto e escolha que o projeto está em um controle de versão
-3. Clique em Finalizar
-4. Aguarde a preparação do ambiente
-3. Ao ser apresentado as informações sobre o Controle de Versão, escoha git
-4. Preencha com a url de clone deste repositório
-5. Preencha seu usuário e senha do git
-6. Clique Importar
-7. Aceite as atualizações de bibliotecas sugeridas pela IDE
-8. Para rodar, vá em Executar > Rodar
-
-## Referências
-
-[CronApp IDE](http://www.cronapp.io/)
+> O scaffold CronApp legado (`pom.xml`, `src/`, `config/`) não faz parte do site publicado.
